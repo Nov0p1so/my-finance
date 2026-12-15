@@ -1,0 +1,21 @@
+# Meu Financeiro — pacote PWA
+
+## Conteúdo
+- `index.html`: aplicativo.
+- `manifest.json`: identificação da PWA.
+- `service-worker.js`: cache básico para uso offline após a primeira abertura online.
+- `icon-192.png` e `icon-512.png`: ícones.
+
+## Publicação e instalação no iPhone
+1. Publique todos os arquivos juntos em uma hospedagem HTTPS (por exemplo, GitHub Pages, Netlify ou servidor próprio).
+2. Abra o endereço publicado no Safari do iPhone.
+3. Toque em Compartilhar → Adicionar à Tela de Início.
+4. Abra pelo ícone criado.
+
+Abrir o HTML diretamente pelo app Arquivos não instala uma PWA. O armazenamento desta versão é local ao navegador/dispositivo; não há sincronização em nuvem. Faça backups JSON em Ajustes e backup.
+
+## Observações sobre a importação
+Foram preservados os lançamentos identificados na planilha: 12 despesas, 3 receitas e 8 contas fixas. As despesas não possuíam campo de status, então foram marcadas como `Não informado`; as receitas existentes foram marcadas como `Prevista`, sem presumir recebimento. As contas fixas foram mantidas como `Pendente`, mesmo com datas preenchidas, e com as observações de revisão. Não foram criadas reservas porque não havia objetivos preenchidos.
+
+## Limitações desta entrega
+O pacote mantém o núcleo de lançamentos, contas recorrentes por competência, reservas simples, backup/restauração e CSV. Ainda não implementa IndexedDB, sincronização em nuvem, fluxo de fatura/cartão com conciliação de compras, recorrência configurável semanal/anual/única, movimentações individuais de aporte/retirada, nem todos os gráficos avançados solicitados. O service worker oferece cache básico, não sincronização. Antes de tratar o saldo como saldo bancário conciliado, revise os status `Não informado` e os valores de referência das contas fixas.
